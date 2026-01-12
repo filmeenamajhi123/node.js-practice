@@ -1,44 +1,42 @@
-const { log } = require('console');
-const fs = require('fs');
+const fs = require("fs");
 
-// fs.writeFile("test.txt", "Hello Node.js, I am Filmeena", (err) => {
-//     if(err) throw err;
-//     console.log('file created successfully');
-// })
+/* 1️⃣ CREATE / WRITE FILE */
+fs.writeFileSync("text.txt", "Hello Node.js, I am Filmeena.");
+console.log("1. text.txt created successfully");
 
-fs.writeFileSync("test.txt", "Hello Node.js, I am sync Filmeena",);
-console.log("File written successfully in sync.");
+/* 2️⃣ READ FILE (PRINT RESULT) */
+const data = fs.readFileSync("text.txt", "utf8");
+console.log("2. File content:", data);
 
+/* 3️⃣ APPEND DATA */
+fs.appendFileSync("text.txt", "\nNew line added");
+console.log("3. New line appended");
 
-// fs.readFile("test.txt", "utf8", (err, data) => {
-//     if(err) {
-//         console.log(err);
-//     }
-//     console.log(data);
-// })
+/* 4️⃣ FILE INFO (statSync) */
+const info = fs.statSync("text.txt");
+console.log("4.1 Is file?", info.isFile());
+console.log("4.2 File size:", info.size, "bytes");
 
-let data = fs.readFileSync("test.txt", "utf8");
-console.log(data);
+/* 5️⃣ RENAME FILE */
+fs.renameSync("text.txt", "test.txt");
+console.log("5. File renamed to test.txt");
 
-// fs.appendFileSync('test.txt', "\nNew line");
+/* 6️⃣ CHECK FILE EXISTS */
+const exists = fs.existsSync("test.txt");
+console.log("6. Does test.txt exist?", exists);
 
-// fs.writeFileSync("text.txt", "Hello node.js I am filmeena");
-// console.log("file created successfully");
+/* 7️⃣ READ CURRENT DIRECTORY */
+const files = fs.readdirSync("./");
+console.log("7. Files in current folder:", files);
 
-// fs.unlinkSync("text.txt");
-// console.log("file text.txt has deleted");
+/* 8️⃣ CREATE FOLDER */
+fs.mkdirSync("myFolder");
+console.log("8. myFolder created");
 
-fs.renameSync("test.txt", "text.txt");
-console.log("file name is changed");
+/* 9️⃣ REMOVE FOLDER (NEW METHOD) */
+fs.rmSync("myFolder", { recursive: true });
+console.log("9. myFolder removed");
 
-// fs.mkdirSync("file-system");
-// console.log("new folder made successfully");
-
-// fs.rmdirSync("file-system");
-// console.log("folder name removed successfully");
-
-fs.readdirSync('./');
-console.log("read file inside the fs folder");
-
-let a = fs.existsSync("test.txt");
-console.log(a);
+/* 🔟 DELETE FILE */
+fs.unlinkSync("test.txt");
+console.log("10.test.txt deleted");
